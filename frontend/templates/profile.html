@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <style>
+        .profile-page {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 700px;
+            margin: 110px auto 60px auto;
+            padding: 0 30px;
+            box-sizing: border-box;
+        }
+
+        .profile-wrap {
+            border: 5px solid #75ff00;
+            box-shadow: 0 0 6px #75ff00, 0 0 14px #75ff00;
+            overflow: hidden;
+        }
+
+        .profile-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: #0d2000;
+            font-family: 'VT323', monospace;
+            font-size: 1.4rem;
+        }
+
+        .profile-table td {
+            padding: 14px 24px;
+            color: #75ff00;
+            text-shadow: 0 0 3px #75ff00, 0 0 6px #75ff00;
+        }
+
+        .profile-table td.label {
+            width: 50%;
+            position: relative;
+            color: #75ff00;
+            text-shadow: 0 0 3px #75ff00, 0 0 6px #75ff00;
+        }
+
+        .profile-table td.label::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: #75ff00;
+        }
+
+        .profile-table td.value {
+            text-align: right;
+        }
+
+        tr.inner-divider td {
+            border-top: 1px solid yellowgreen;
+        }
+
+        tr.section-divider td {
+            padding: 0;
+            height: 5px;
+            background: #75ff00;
+            border-top: none !important;
+        }
+
+        tr.section-divider+tr td {
+            border-top: none !important;
+        }
+
+        td.easy {
+            color: #00ff00 !important;
+            text-shadow: 0 0 3px #00ff00, 0 0 6px #00ff00 !important;
+            opacity: 1 !important;
+        }
+
+        td.medium {
+            color: #ff9900 !important;
+            text-shadow: 0 0 3px #ff9900, 0 0 6px #ff9900 !important;
+            opacity: 1 !important;
+        }
+
+        td.hard {
+            color: #ff3333 !important;
+            text-shadow: 0 0 3px #ff3333, 0 0 6px #ff3333 !important;
+            opacity: 1 !important;
+        }
+    </style>
+</head>
+
+<body class="lab-body">
+    <header class="topbar">
+        <div class="topbar-content">
+            <span class="logo">
+                <img src="/static/images/linux.png" alt="Logo">
+                LINUX PRIV-ESC LABS
+            </span>
+            <nav class="nav-links">
+                <a href="/menu" class="header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 12H5m7-7-7 7 7 7" />
+                    </svg>
+                    BACK
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="profile-page">
+        <h1 class="lab-title" style="text-align: center; margin-bottom: 1.5rem;">PROFILE</h1>
+        <div class="profile-wrap">
+            <table class="profile-table">
+
+                <!-- Sección 1: Identidad -->
+                <tr>
+                    <td class="label">Username</td>
+                    <td class="value">{{ username }}</td>
+                </tr>
+                <tr class="inner-divider">
+                    <td class="label">Email</td>
+                    <td class="value">{{ email }}</td>
+                </tr>
+
+                <tr class="section-divider">
+                    <td colspan="2"></td>
+                </tr>
+
+                <!-- Sección 2: Ranking y puntos -->
+                <tr>
+                    <td class="label">Ranking Position</td>
+                    <td class="value">{{ ranking_position }}</td>
+                </tr>
+                <tr class="inner-divider">
+                    <td class="label">Points</td>
+                    <td class="value">{{ points }} PTS</td>
+                </tr>
+
+                <tr class="section-divider">
+                    <td colspan="2"></td>
+                </tr>
+
+                <!-- Sección 3: Labs resueltos -->
+                <tr>
+                    <td class="label easy">Easy Labs Solved</td>
+                    <td class="value easy">{{ easy_solved }}</td>
+                </tr>
+                <tr class="inner-divider">
+                    <td class="label medium">Medium Labs Solved</td>
+                    <td class="value medium">{{ medium_solved }}</td>
+                </tr>
+                <tr class="inner-divider">
+                    <td class="label hard">Hard Labs Solved</td>
+                    <td class="value hard">{{ hard_solved }}</td>
+                </tr>
+
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

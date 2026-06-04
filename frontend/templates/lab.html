@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ lab[1] }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body class="lab-body">
+    <header class="topbar">
+        <div class="topbar-content">
+            <span class="logo">
+                <img src="/static/images/linux.png" alt="Logo">
+                LINUX PRIV-ESC LABS
+            </span>
+            <nav class="nav-links">
+                <a href="/menu" class="header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 12H5m7-7-7 7 7 7" />
+                    </svg>
+                    BACK
+                </a>
+            </nav>
+        </div>
+    </header>
+    <div class="lab-page">
+        <div class="lab-header">
+            <div>
+                <h1 class="lab-title">{{ lab[1] }}</h1>
+                <p class="lab-description">{{ lab[2] }}</p>
+            </div>
+            <div class="lab-badges">
+                <div class="badge difficulty-{{ lab[3] | lower }}">{{ lab[3] | upper }}</div>
+                <div class="badge badge-points">{{ lab[4] }} PTS</div>
+                {% if lab[7] == 1 %}
+                <div class="badge status-completed">✔ COMPLETED</div>
+                {% else %}
+                <div class="badge status-pending">✘ INCOMPLETED</div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="action-card">
+            <div class="container-status" id="container-status">
+                {% if active_container %}
+                <span class="status-dot active"></span>
+                <span>LAB ACTIVE</span>
+                {% else %}
+                <span class="status-dot"></span>
+                <span>LAB INACTIVE</span>
+                {% endif %}
+            </div>
+            <button class="btn-lab" id="btn-start" onclick="startLab()" {% if active_container %}disabled{% endif %}>
+                START LAB
+            </button>
+            <div class="lab-panel {% if active_container %}visible{% endif %}" id="lab-panel">
+                <button class="btn-lab btn-stop" id="btn-stop" onclick="stopLab()" {% if not active_container
+                    %}disabled{% endif %}>
+                    STOP LAB
+                </button>
+                <div class="flag-wrapper {% if lab[7] == 1 %}flag-completed{% endif %}">
+                    <div class="flag-form">
+                        <input type="text" id="flag-input" placeholder="FLAG{...}" {% if lab[7]==1
+                            %}value="Flag already submitted" readonly{% endif %} />
+                        <button class="btn-lab" onclick="submitFlag()">SUBMIT FLAG</button>
+                    </div>
+                    <div id="flag-msg"></div>
+                </div>
+                <a href="/terminal/{{ lab[0] }}" class="btn-lab" id="btn-terminal">
+                    OPEN LAB
+                </a>
+            </div>
+            <div id="status-msg"></div>
+        </div>
+        {% if guide %}
+        <div class="guide-card">
+            <div class="guide-card-text">
+                <span class="guide-card-label">LAB GUIDE</span>
+                <span class="guide-card-desc">Overview and exploitation of the main vulnerability treated in this
+                    lab.</span>
+            </div>
+            <a href="/{{ guide }}" class="btn-lab" target="_blank">VIEW LAB GUIDE</a>
+        </div>
+        {% endif %}
+    </div>
+    <div id="lab-data" data-id="{{ lab[0] }}" style="display:none"></div>
+    <script src="/static/js/lab.js"></script>
+</body>
+
+</html>

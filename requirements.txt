@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+jinja2
+passlib
+python-multipart
+python-dotenv
+docker
+pytest
+httpx

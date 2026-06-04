@@ -1,0 +1,27 @@
+ls -la
+df -h
+free -m
+uptime
+ps aux
+cd /var/log
+ls
+cd ~
+ls -la
+pwd
+mysql -u root -pi8KPkO4Q76s7mcELRPu082pJOarolWs5 -e "SHOW DATABASES;"
+mysql -u root -pi8KPkO4Q76s7mcELRPu082pJOarolWs5 -e "USE localdb; SELECT * FROM users;"
+mysql -u root -pi8KPkO4Q76s7mcELRPu082pJOarolWs5 localdb
+exit
+whoami
+id
+ls -la /var/lib/mysql
+echo $PATH
+cd /tmp
+ls
+cd ~
+cat /etc/passwd
+grep student /etc/passwd
+last
+who
+history
+clear

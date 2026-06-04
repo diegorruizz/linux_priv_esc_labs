@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>LOG IN</h1>
+        <form action="/login" method="post">
+            <input type="text" id="username_or_email" name="username_or_email" placeholder="Username or Email">
+            <br><br>
+            <input type="password" id="password" name="password" placeholder="Password">
+            {% if error %}
+            <h3 style="color:rgb(255, 0, 0); text-shadow: 0 0 3px #860000, 0 0 5px #ff0000;">{{ error|safe }}</h3>
+            {% endif %}
+            <button type="submit" class="form">SIGN IN</button>
+        </form>
+        <p class="small-text"><a href="/register">Don't have an account?</a></p>
+        <p class="small-text"><a href="/recover_password">Forgot your password?</a></p>
+    </div>
+</body>
+
+</html>

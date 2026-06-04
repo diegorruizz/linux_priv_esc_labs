@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Code</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>VERIFY CODE</h1>
+        <h2 class="paragraph">Enter the 6-digit code sent to your email</h2>
+        <form action="/verify_code" method="post">
+            <input type="hidden" name="source" value="{{ source }}">
+            <input type="text" id="code" name="code" placeholder="123456" maxlength="6">
+            {% if error %}
+            <h3 style="color:rgb(255, 0, 0); text-shadow: 0 0 3px #860000, 0 0 5px #ff0000;">{{ error|safe }}</h3>
+            {% endif %}
+            <button type="submit" class="form">VERIFY</button>
+        </form>
+        <p class="small-text"><a href="{{ resend_url }}">Didn't receive a code?</a></p>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+From root@LinuxPrivEscLabs  Fri May  1 08:19:31 2026
+Return-Path: <root@LinuxPrivEscLabs>
+X-Original-To: student2
+Delivered-To: student2@736df811d663
+Received: by 736df811d663 (Postfix, from userid 0)
+        id CD23B200F692; Fri, 01 May 2026 08:19:31 +0000 (UTC)
+Subject: Root password update
+To: student2@736df811d663
+User-Agent: mail (GNU Mailutils 3.19)
+Date: Fri,  1 May 2026 08:19:31 +0000
+Message-Id: <20260501081931.CD23B200F692@736df811d663>
+From: root <root@LinuxPrivEscLabs>
+
+Hi student2,
+
+The new root password is: 3uGK@Mok03ef*erenS*+PA%Y:^~¿X
+
+Do not share it.
+
+- root

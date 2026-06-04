@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-content">
+            <span class="logo">
+                <img src="/static/images/linux.png" alt="Logo">
+                LINUX PRIV-ESC LABS
+            </span>
+
+            <nav class="nav-links">
+                <a href="/ranking" class="header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.5 7.5 13 15l-4-4-6 6M16 7h4.95v5" />
+                    </svg>
+                    RANKING
+                </a>
+                <a href="/profile" class="header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                            d="M6 19v-1a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v1M15 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    </svg>
+                    PROFILE
+                </a>
+                <a href="/help" class="header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3m.08 4h.01M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z" />
+                    </svg>
+                    HELP
+                </a>
+                <a href="/logout" class="header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20 12h-9.5m7.5 3 3-3-3-3m-5-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5a2 2 0 0 0 2-2v-1" />
+                    </svg>
+                    LOG OUT
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="labs-wrapper">
+        <div class="labs-controls">
+            <div class="search-wrapper">
+                <input type="text" id="search" placeholder="Search lab...">
+                <button id="search-btn" class="btn-lab search-icon-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor"
+                        stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="M16 16l4 4" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="dropdown" id="dropdown-status">
+                <button class="dropbtn">STATUS</button>
+                <div class="dropdown-content">
+                    <a href="#Both" data-value="all">Both</a>
+                    <a href="#Completed" data-value="completed">Completed</a>
+                    <a href="#Incompleted" data-value="pending">Incompleted</a>
+                </div>
+            </div>
+
+            <div class="dropdown" id="dropdown-difficulty">
+                <button class="dropbtn">DIFFICULTY</button>
+                <div class="dropdown-content">
+                    <a href="#All difficulties" data-value="all">All difficulties</a>
+                    <a href="#Easy" data-value="easy">Easy</a>
+                    <a href="#Medium" data-value="medium">Medium</a>
+                    <a href="#Hard" data-value="hard">Hard</a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="labs-list">
+            {% for lab in labs %}
+            <a href="/lab/{{ lab[0] }}" class="lab-card-link">
+                <div class="lab-card {{ lab[3] | lower }}">
+                    <h2>{{ lab[1] }}</h2>
+                    <h3>{{ lab[2] }}</h3>
+                    <span class="status" style="display:none">
+                        {% if lab[7] == 1 %}completed{% else %}pending{% endif %}
+                    </span>
+                    <div class="lab-card-footer">
+                        <div class="lab-card-badges">
+                            <div class="badge difficulty-{{ lab[3] | lower }}">{{ lab[3] | upper }}</div>
+                            <div class="badge badge-points">{{ lab[4] }} PTS</div>
+                            {% if lab[7] == 1 %}
+                            <div class="badge status-completed">✔ COMPLETED</div>
+                            {% else %}
+                            <div class="badge status-pending">✘ INCOMPLETED</div>
+                            {% endif %}
+                        </div>
+                        <div class="badge lab-card-status">
+                            {% if lab[8] == 1 %}
+                            <span class="status-dot active"></span>
+                            <span>LAB ACTIVE</span>
+                            {% else %}
+                            <span class="status-dot inactive"></span>
+                            <span>LAB INACTIVE</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="/static/js/lab_search.js"></script>
+    <script src="/static/js/lab_filters.js"></script>
+    <script src="/static/js/dropdown.js"></script>
+</body>
+
+</html>

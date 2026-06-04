@@ -1,0 +1,5 @@
+Hi student1,
+
+My password has been split into two parts. You must find them across the system and combine them to recover it.
+
+- root

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <style>
+        .action-card {
+            max-width: 600px;
+        }
+    </style>
+</head>
+
+<body class="lab-body">
+    <header class="topbar">
+        <div class="topbar-content">
+            <span class="logo">
+                <img src="/static/images/linux.png" alt="Logo">
+                LINUX PRIV-ESC LABS
+            </span>
+            <nav class="nav-links">
+                <a href="/menu" class="header">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 12H5m7-7-7 7 7 7" />
+                    </svg>
+                    BACK
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="lab-page">
+        <div class="lab-header">
+            <div>
+                <h1 class="lab-title">How to Use</h1>
+                <p class="lab-description">Everything you need to know to get started with
+                    <strong>Linux Priv-Esc Labs</strong>.
+                </p>
+            </div>
+        </div>
+
+        <div class="action-card">
+            <h2 style="margin: 0 0 8px 0; font-size: 1.8rem;">What is this platform?</h2>
+            <p class="lab-description"><strong>Linux Priv-Esc Labs</strong> is a hands-on training platform focused on
+                Linux privilege escalation techniques. Each lab is an isolated Linux environment where you can practice
+                real exploitation techniques safely, without affecting any real system.</p>
+        </div>
+
+        <div class="action-card">
+            <h2 style="margin: 0 0 8px 0; font-size: 1.8rem;">How do labs work?</h2>
+            <p class="lab-description">Each lab card in the menu shows its name, description, difficulty, points and
+                status. Click on a lab to open its page. From there you can start the lab, which will spin up an
+                isolated Linux container for you. Once active, open the lab to access the machine.</p>
+        </div>
+
+        <div class="action-card">
+            <h2 style="margin: 0 0 8px 0; font-size: 1.8rem;">Finding and submitting the flag</h2>
+            <p class="lab-description">Your goal in each lab is to escalate privileges and become root. In most cases,
+                you will find a file called <strong>flag.txt</strong> in the <strong>/root</strong> directory. Copy the
+                flag, paste it into the flag input field on the lab page, and hit Submit Flag. If correct, you will earn
+                the points for that lab.</p>
+        </div>
+
+        <div class="action-card">
+            <h2 style="margin: 0 0 8px 0; font-size: 1.8rem;">Lab guide</h2>
+            <p class="lab-description">Each lab includes a guide that explains the vulnerability type it covers and how
+                it can be exploited. The guide is meant to help you understand the concept without giving away the
+                solution directly. Read it if you get stuck or want to learn more about the technique before trying.</p>
+        </div>
+
+        <div class="action-card">
+            <h2 style="margin: 0 0 8px 0; font-size: 1.8rem;">Difficulty and points</h2>
+            <p class="lab-description">Labs are classified as Easy, Medium or Hard. Harder labs are worth more points
+                and require a deeper understanding of the techniques involved. Your total score is displayed on the
+                ranking page.</p>
+        </div>
+
+        <div class="action-card">
+            <h2 style="margin: 0 0 8px 0; font-size: 1.8rem;">Stopping a lab</h2>
+            <p class="lab-description">When you are done with a lab, stop it. Only one lab can
+                be active at a time. If you log out while a lab is running, it will be stopped automatically.</p>
+        </div>
+    </div>
+</body>
+
+</html>
