@@ -65,8 +65,8 @@ pytest tests/test_app.py -v
 ├── linux_priv_esc_labs.py    # Punto de entrada de la aplicación
 ├── backend/                  # Módulos principales del backend
 ├── frontend/                 # Plantillas y archivos estáticos
+├── db/                       # Base de datos
 ├── labs/                     # Laboratorios Docker
-├── guides/                   # Guías de apoyo en PDF
 ├── tests/                    # Pruebas automatizadas
 └── requirements.txt          # Dependencias del proyecto
 ```
